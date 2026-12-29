@@ -143,6 +143,12 @@ class Ui extends Activity {
             add(body, action(title, 0, GREEN, BG, () -> { dismiss(); onClick.run(); }));
         }
         void choice(int image, String title, String subtitle, boolean selected, Runnable onClick) {
+            row(image, title, subtitle, selected, () -> { dismiss(); onClick.run(); });
+        }
+        void link(int image, String title, String subtitle, Runnable onClick) {
+            row(image, title, subtitle, false, onClick);
+        }
+        private void row(int image, String title, String subtitle, boolean selected, Runnable onClick) {
             LinearLayout row = line(false);
             touch(row, selected ? MINT : Color.TRANSPARENT, 8);
             pad(row, 12, 14);
@@ -158,7 +164,7 @@ class Ui extends Activity {
             }
             gap(row, 6);
             put(row, icon(selected ? R.drawable.ic_check : R.drawable.ic_chevron_right, null, selected ? GREEN : SUB, null), 20, 20, 0);
-            row.setOnClickListener(v -> { dismiss(); onClick.run(); });
+            row.setOnClickListener(v -> onClick.run());
             add(body, row);
         }
     }

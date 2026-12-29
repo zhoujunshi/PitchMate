@@ -470,7 +470,8 @@ public final class MainActivity extends Ui {
         gap(s.body, 14);
         divider(s.body);
         s.choice(R.drawable.ic_link_2, "播放器歌曲信息", SessionAccess.enabled(this) ? "已授权" : "未授权 · 可选", false, this::access);
-        privacyLink(s);
+        s.link(R.drawable.ic_shield_check, "隐私政策", "", this::privacy);
+        s.link(R.drawable.ic_code_xml, "开源许可", "", this::licenses);
         gap(s.body, 8);
         s.info("原曲参照为估算主音，伴奏、和声和外放串音可能影响判断。");
         s.primary("应用设置", () -> {
@@ -483,6 +484,47 @@ public final class MainActivity extends Ui {
 
     private void privacyLink(Sheet sheet) {
         add(sheet.body, action("隐私政策", R.drawable.ic_shield_check, Color.TRANSPARENT, GREEN, this::privacy));
+    }
+
+    private void licenses() {
+        Sheet s = new Sheet("开源许可");
+        s.info("音循 PitchMate " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")\n"
+                + "Copyright (C) 2026 PitchMate contributors\n"
+                + "本程序可按 GNU GPL 第 3 版（仅此版本）修改和再分发。在法律允许的范围内不提供任何担保。");
+        add(s.body, text("项目源码", 14, SUB, false));
+        gap(s.body, 6);
+        TextView source = text("https://github.com/zhoujunshi/PitchMate", 15, GREEN, false);
+        source.setTextIsSelectable(true);
+        add(s.body, source);
+        gap(s.body, 16);
+        divider(s.body);
+        s.link(R.drawable.ic_code_xml, "音循", "GPL-3.0-only", () -> licenseText("GNU GPL v3", "GPL-3.0.txt"));
+        s.link(R.drawable.ic_audio_lines, "Apache Commons Math 3.6.1", "Apache 2.0 · NOTICE",
+                () -> licenseText("Apache Commons Math", "NOTICE.txt", "LICENSE.txt"));
+        s.link(R.drawable.ic_sparkles, "Lucide 图标", "ISC · MIT", () -> licenseText("Lucide", "Lucide-LICENSE.txt"));
+        s.show();
+    }
+
+    private void licenseText(String title, String... files) {
+        StringBuilder content = new StringBuilder();
+        for (String file : files) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                    getAssets().open(file), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) content.append(line).append('\n');
+                content.append('\n');
+            } catch (IOException e) {
+                warn("无法打开许可证。");
+                return;
+            }
+        }
+        Sheet s = new Sheet(title);
+        TextView body = text(content.toString(), 14, BODY, false);
+        body.setBreakStrategy(LineBreaker.BREAK_STRATEGY_SIMPLE);
+        body.setLineSpacing(dp(3), 1);
+        add(s.body, body);
+        s.primary("返回", () -> { });
+        s.show();
     }
 
     private void privacy() {

@@ -2,13 +2,13 @@
 
 在 Android 上练习跟唱和单音乐器。实时查看音高、偏高或偏低的音分、音准轨迹和练习建议。支持人声、吉他、小提琴和长笛。声音在本机分析，不保存录音，不需要账号或联网。
 
-Android 10 及以上 · Java 17 · 版本 1.1 · 尚未上架
+Android 10 及以上 · Java 17 · 版本 1.1 · [GPL-3.0-only](LICENSE) · 尚未上架
 
 ![音循：跟唱首页、固定音练习和小提琴模式](PitchMate-1.1-preview.png)
 
 中间的演示画面使用围绕 A4 的模拟输入。应用本身不含模拟数据、乐曲或曲库。播放音频和歌名的可用性取决于系统及播放器，不能保证所有音乐软件都支持。
 
-[隐私政策](app/src/main/assets/PRIVACY.md) · [发布与提审指南](docs/PUBLISHING.md) · [商店文案](docs/LISTING.md)
+[隐私政策](app/src/main/assets/PRIVACY.md) · [个人开发者发布指南](docs/PUBLISHING.md) · [中文商店文案](docs/LISTING.md) · [English listing](docs/LISTING.en.md)
 
 ## 第一次使用
 
@@ -58,7 +58,9 @@ macOS 或 Linux：
 
 ## 许可与反馈
 
-项目源码目前公开可读，尚未为项目自身指定开源许可证。第三方组件的许可证不代表项目整体授权。
+Copyright (C) 2026 PitchMate contributors. 除另有说明的第三方组件外，音循以 [GNU 通用公共许可证第 3 版](LICENSE)（仅该版本，`GPL-3.0-only`）发布。你可以按其条款使用、修改和再分发本程序。在适用法律允许的范围内，本程序不提供任何担保。
+
+在「练习设置 → 开源许可」可离线查看许可全文、第三方声明和项目源码地址。分发安装包时请同时按许可提供该版本的完整对应源码，具体见[发布指南](docs/PUBLISHING.md)。以下组件保留原许可和声明：
 
 - Apache Commons Math 3.6.1：[许可证](app/src/main/assets/LICENSE.txt) 和 [NOTICE](app/src/main/assets/NOTICE.txt)。
 - Lucide 图标：[ISC 与 Feather MIT 声明](app/src/main/assets/Lucide-LICENSE.txt)。
